@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+config.py
+receipt_*.txt
+qr_*.png
+*.png
+.gemini/
