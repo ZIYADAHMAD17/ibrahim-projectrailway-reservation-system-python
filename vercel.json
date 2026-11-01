@@ -1,0 +1,32 @@
+{
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "services": {
+        "airguard-backend": {
+            "root": ".",
+            "framework": "fastapi",
+            "buildCommand": "pip install -r requirements.txt && python -m backend.analysis && python -m backend.train_models"
+        },
+        "backend": {
+            "root": "backend",
+            "framework": "fastapi"
+        },
+        "frontend": {
+            "root": "frontend",
+            "framework": "vite"
+        }
+    },
+    "rewrites": [
+        {
+            "source": "/api/(.*)",
+            "destination": {
+                "service": "backend"
+            }
+        },
+        {
+            "source": "/(.*)",
+            "destination": {
+                "service": "airguard-backend"
+            }
+        }
+    ]
+}

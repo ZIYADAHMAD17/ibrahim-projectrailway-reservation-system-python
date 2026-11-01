@@ -1,0 +1,305 @@
+:root {
+    --primary-bg: #FFD400;
+    /* Yellow */
+    --primary-text: #111111;
+    --chat-bg: #FFFFFF;
+    --msg-sent: #FFD400;
+    --msg-received: #F0F0F0;
+    --divider: #EDEDED;
+    --muted-text: #9A9A9A;
+    --accent-black: #111111;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--primary-bg);
+    color: var(--primary-text);
+    height: 100vh;
+    width: 60vw;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    body {
+        width: 100vw;
+    }
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--chat-bg);
+    position: relative;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Header */
+.chat-header {
+    background-color: var(--primary-bg);
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    z-index: 10;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar-container {
+    position: relative;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    background: var(--accent-black);
+    color: var(--primary-bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.online-dot {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 10px;
+    height: 10px;
+    background: #4ADE80;
+    border: 2px solid var(--primary-bg);
+    border-radius: 50%;
+}
+
+.chat-name {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.chat-status {
+    font-size: 12px;
+    color: rgba(0, 0, 0, 0.6);
+}
+
+/* Message Feed */
+.message-feed {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background-image: radial-gradient(var(--divider) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.date-divider {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted-text);
+    margin: 10px 0;
+    text-transform: uppercase;
+}
+
+.message {
+    display: flex;
+    width: 100%;
+}
+
+.bubble {
+    max-width: 75%;
+    padding: 10px 14px;
+    border-radius: 18px;
+    position: relative;
+    font-size: 14px;
+    line-height: 1.4;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.received {
+    justify-content: flex-start;
+}
+
+.received .bubble {
+    background-color: var(--msg-received);
+    border-bottom-left-radius: 4px;
+}
+
+.sent {
+    justify-content: flex-end;
+}
+
+.sent .bubble {
+    background-color: var(--msg-sent);
+    border-bottom-right-radius: 4px;
+}
+
+.timestamp {
+    display: block;
+    font-size: 10px;
+    color: var(--muted-text);
+    margin-top: 4px;
+    text-align: right;
+}
+
+.read-receipt {
+    width: 12px;
+    height: 12px;
+    color: #34B7F1;
+}
+
+/* Audio Message */
+.audio-msg {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 160px;
+}
+
+.play-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--accent-black);
+}
+
+.waveform-svg {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 24px;
+}
+
+.wave-line {
+    width: 2px;
+    background: var(--accent-black);
+    border-radius: 1px;
+    opacity: 0.3;
+}
+
+.wave-line.pulse {
+    opacity: 1;
+}
+
+/* Input Bar */
+.chat-input-container {
+    padding: 10px 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--chat-bg);
+}
+
+.text-input-wrapper {
+    flex: 1;
+    background: #F0F0F0;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    padding: 0 8px 0 16px;
+}
+
+#chat-input {
+    flex: 1;
+    border: none;
+    background: none;
+    padding: 12px 0;
+    font-size: 15px;
+    outline: none;
+}
+
+.ptt-btn-whatsapp {
+    width: 48px;
+    height: 48px;
+    background-color: var(--accent-black);
+    color: var(--primary-bg);
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.ptt-btn-whatsapp:active {
+    transform: scale(1.4);
+}
+
+/* Recording Overlay */
+.recording-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: var(--chat-bg);
+    display: none;
+    /* JS toggles this */
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    z-index: 20;
+}
+
+.rec-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.red-mic {
+    color: #FF3B30;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.rec-timer {
+    font-weight: 600;
+}
+
+.rec-visualizer {
+    flex: 1;
+    margin: 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 30px;
+}
+
+.rec-bar {
+    width: 3px;
+    background: #FF3B30;
+    border-radius: 1px;
+}
+
+.slide-to-cancel {
+    font-size: 14px;
+    color: var(--muted-text);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
